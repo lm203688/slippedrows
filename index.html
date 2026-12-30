@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: Slipped Rows - a calm column-sum rotation puzzle for iPhone and iPad. Tap a row to rotate it left so every column adds up to the printed footer, across 90 forms in six chapters plus a fresh daily slip. Offline, premium, no ads, no in-app purchases.">
+<title>Slipped Rows - A Column-Sum Rotation Puzzle</title>
+<style>
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Proof Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#091823; --bg2:#102c3e; --panel:rgba(18,46,62,.94); --panel2:rgba(26,60,80,.88); --line:#2c566c;
+    --gold:#e7a23c; --gold-hi:#ffd07a; --brass:#b98945; --paper:#f2e8d2; --paper-hi:#fff8e8; --ink:#14222b; --red:#983127; --red-hi:#f0a091; --teal:#8fd6c0; --text:#f4eddc; --muted:#bec8cc; --dim:#a8b5ba; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Proof Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(231,162,60,.14), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(143,214,192,.11), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(44,86,108,.40), transparent 68%),
+    linear-gradient(180deg, #081520 0%, #102c3e 54%, #081722 100%); }
+  .rules { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; background-image:
+    repeating-linear-gradient(180deg, rgba(231,162,60,.055) 0 1px, transparent 1px 62px),
+    repeating-linear-gradient(90deg, rgba(143,214,192,.035) 0 1px, transparent 1px 62px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(8,21,32,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Proof Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(231,162,60,.2); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--teal); font-weight:400; font-family:"Proof Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Proof Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--gold); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8e8; text-shadow:0 0 36px rgba(231,162,60,.2); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.06em; color:#f3cfae; }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:610px; color:#ecdfc9; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(18,46,62,.84); padding:5px 12px; font-family:"Proof Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f7ead5; }
+  .chips li.c { border-color:rgba(231,162,60,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(240,160,145,.55); color:var(--red-hi); } .chips li.a { border-color:rgba(143,214,192,.62); color:var(--teal); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Proof Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#1b1508; border-color:var(--gold); box-shadow:0 0 26px rgba(231,162,60,.2); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(231,162,60,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Proof Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(231,162,60,.2), rgba(143,214,192,.12) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(231,162,60,.62); box-shadow:0 0 0 1px rgba(143,214,192,.18), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(143,214,192,.56); }
+  .slip-ribbon { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) rotate(-7deg); z-index:2; width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:#7a241d; color:#ffe7d8; border:3px solid var(--gold); box-shadow:0 12px 34px rgba(0,0,0,.55); font-family:"Proof Lato",sans-serif; font-weight:900; font-size:30px; }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8e8; }
+  .section-head p { margin:0; color:var(--muted); max-width:860px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#ecdfc9; font-size:15px; }
+  .loop .num { font-family:"Proof Mono",monospace; display:inline-block; padding:2px 7px; color:#1b1508; background:var(--gold); font-size:13px; margin-bottom:10px; }
+  .ledger-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(242,232,210,.97), rgba(242,232,210,.9)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .ledger-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(152,49,39,.45); }
+  .ledger-strip .eq { font-family:"Proof Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .ledger-strip .eq b { color:var(--red); }
+  .ledger-strip small { font-family:"Proof Mono",monospace; font-size:11px; letter-spacing:.1em; color:#42535c; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8e8; }
+  .copy p { color:#ecdfc9; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#ecdfc9; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(231,162,60,.58); background:linear-gradient(180deg, rgba(26,60,80,.96), rgba(8,21,32,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(231,162,60,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(8,21,32,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Proof Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .chapter b { display:block; color:#fff8e8; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--teal); } .chapter.c3 { border-top:2px solid #d6a268; }
+  .chapter.c4 { border-top:2px solid #e3c98e; } .chapter.c5 { border-top:2px solid #8fc7b4; } .chapter.c6 { border-top:2px solid #ffd07a; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(18,46,62,.8); }
+  .stat b { display:block; font-family:"Proof Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Proof Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(18,46,62,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(231,162,60,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Proof Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#ecdfc9; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--teal); } .modes .panel:nth-child(3)::before { background:#d6a268; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:700px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f7ead5; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="rules"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="Slipped Rows icon"><span>SLIPPED ROWS<small>COMPILE ERRORS / VOLUME II / BOOK 12</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily slip</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 12</div>
+    <h1 class="title">SLIPPED<span>ROWS</span></h1>
+    <div class="alert-line"><i></i>ROTATE A ROW. MATCH THE FOOTER. - SIX CHAPTERS, 90 FORMS</div>
+    <p class="lede">A composing room after dark, and one proof form under the brass lamp. Each row is a line of lead sorts whose figures slipped left out of their columns. Tap a row to rotate it one place left, watch the first number wrap around to the right edge, and bring every column sum back to the printed footer. No figure is ever changed; only the rows are turned.</p>
+    <ul class="chips"><li class="c">90 forms</li><li class="r">6 chapters</li><li class="a">8 Press Notes</li><li>366 daily slips</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the forms</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Form one fresh: three rows of four whole numbers on warm paper with live sums above the printed footer">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Form eight midway: a slipped row with its wrapped figure in red and mismatched live sums underlined">
+    <div class="slip-ribbon" aria-hidden="true">21</div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Rotate a row. Read the columns. Match the footer.</h2><p>Each form is a grid of three to six rows and four to six columns of positive whole numbers. A tap turns one row one place to the left; the first number moves to the right end. Row totals never change, but the column sums do. The page is square only when every live column sum equals the heavier printed footer beneath it. Every campaign form and every daily slip has exactly one rotation vector that works.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read the printed footer</h3><p>Beneath the ruled table sits the printed footer: one target total for each column. The line just above it shows the live sums right now. Matching columns are printed in dark ink; a column that is short or over is printed in red ink and underlined, so the gap is carried by shape as well as colour. Compare the two rows figure by figure.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap a row to rotate it left</h3><p>Tap any row and its numbers shift one column left, with the first figure wrapping to the right edge. A wrapped figure is printed in red and the row carries a small rotation tick on the left, so a rotated row never relies on colour alone. Every tap costs one turn on the form, and UNDO lifts the last tap without losing the page.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Seal the form</h3><p>When every column total agrees with the printed footer to the digit, the red proof seal stamps down and the form is sealed. Reach it at par for CLEAN IMPRESSION, within four extra turns for STEADY IMPRESSION, or anywhere inside the budget for LATE IMPRESSION. The budget is par plus eight; if turns run out first the form reads PRESS STOPPED, with UNDO and RESTART always available.</p></div>
+  </div>
+  <div class="ledger-strip">
+    <div class="eq">45 74 91 26 <b>&nbsp; -&gt; &nbsp;</b> 74 91 26 45</div>
+    <small>Form 1 / The Proof Table / par 1 / tap ROW 3 once so 45 wraps to the right end</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign forms</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Press Notes</span></div><div class="stat"><b>366</b><span>Daily slips</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a three-row proof table to a six-by-six final imprint.</h2><p>Each chapter holds fifteen forms. The opening chapter starts on three-row, four-column slips with a single turn in mind. Later chapters add a row and a column at a time, until the final imprint asks you to line up six rows of six numbers. Each form was built with a unique answer and checked again by independent brute-force enumeration of every possible rotation vector.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 FORMS / 3 ROWS x 4 COLUMNS</span><b>The Proof Table</b><small>First slips. One turn is enough to start.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 FORMS / 4 ROWS x 4 COLUMNS</span><b>The Galley Rack</b><small>Four-line forms. Watch the wrapped figure.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 FORMS / 4 ROWS x 5 COLUMNS</span><b>The Form Case</b><small>Five columns. Longer rows, longer cycles.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 FORMS / 5 ROWS x 5 COLUMNS</span><b>The Press Floor</b><small>Wide forms. Two columns rarely lie alone.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 FORMS / 5 ROWS x 6 COLUMNS</span><b>The Night Edition</b><small>Six columns by lamplight. No clock on the wall.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 FORMS / 6 ROWS x 6 COLUMNS</span><b>The Final Imprint</b><small>The last form. Thirty-six figures, one answer.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A warm paper proof form that fits in one hand.</h2><p>Deep navy composing room, a warm cream form card and dark ink figures in a monospaced proof face. A slipped row shows its wrapped figure in red, the live sums sit directly above the printed footer, and the mismatched columns are underlined. Every screen is drawn live at device resolution; the red proof seal stamps down when the last column agrees.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="Slipped Rows title screen with a brass-framed form icon carrying a highlighted row"><figcaption>Slipped Rows / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Form one fresh: three rows of four numbers on cream paper with live sums and printed footer"><figcaption>Form 1 / The Proof Table</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Form eight midway: three rows with wrapped figures in red and live sums underlined"><figcaption>Form 8 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Form eight sealed overlay showing FORM SEALED and CLEAN IMPRESSION"><figcaption>Form sealed / clean impression</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter two form sixteen on the galley rack with four rows and four columns"><figcaption>Chapter II / The Galley Rack</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter four form forty-six on the press floor with five rows and five columns"><figcaption>Chapter IV / The Press Floor</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final form ninety The Final Imprint with six rows and six columns"><figcaption>Form 90 / The Final Imprint</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Form Index with six chapter tabs and a grid of fifteen forms carrying rating badges"><figcaption>Form Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Press Notes screen with four open note cards"><figcaption>Press Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Press Note detail on cream paper reading The Longer Form"><figcaption>Press Note / The Longer Form</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Play manual with five rules on a cream paper card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily slip for 6 January with five rows and six columns"><figcaption>Daily slip / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily slip</div>
+    <h3>One fresh form every day.</h3>
+    <p>Each calendar date picks its own grid, starting rotation and unique answer from a fixed seed, so every player receives the same slip on the same day. All 366 dates of the leap-year cycle are covered, including 29 February, alternating between five-by-five and five-by-six forms. There is no streak to lose and no timer to beat.</p>
+    <ul><li><b>Press Notes:</b> eight original notes from the composing room, each with a title and a short essay. Sealing the first form of each chapter files six notes, and forms 75 and 90 file the last two.</li><li><b>CLEAN IMPRESSION, STEADY IMPRESSION or LATE IMPRESSION:</b> seal a form at par for the clean mark, within four extra turns for steady, or anywhere inside the budget. Every form can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Row taps, the proof-seal chime and warning tones are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily slip screen for 6 January with five rows and six columns of numbers"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per form</h3><p>Every campaign form and every daily slip was built with a stored solution vector and then checked by an independent brute-force enumeration of every possible rotation vector. A form enters the game only when exactly one rotation vector agrees with the printed footer, and par is the smallest possible number of left turns to reach it.</p><small>All 90 campaign forms and 366 daily slips are verified by independent brute force.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every form gives eight spare turns beyond par, so the budget is par plus eight. If the limit is reached, UNDO lifts the last turn and removes it from the count, while RESTART returns the opening slip with every row at its starting rotation. HINT names the first row whose rotation still differs from the answer and reports how many left turns it still needs, without moving the form.</p><small>Unlimited undo, restart and hints. No form is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 forms, 366 daily slips and eight Press Notes are on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All chapters, forms, figures, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The lamp is lit. Square the first form.</h2><p>No real print shop, newspaper or historical press appears in Slipped Rows. Just ninety fictional forms, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 Slipped Rows / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

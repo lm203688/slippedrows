@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - Slipped Rows</title>
+<style>
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Proof Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Proof Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#091823; --panel:rgba(18,46,62,.94); --line:#2c566c; --gold:#e7a23c; --gold-hi:#ffd07a; --paper:#f2e8d2; --teal:#8fd6c0; --red:#f0a091; --text:#f4eddc; --muted:#bec8cc; --dim:#a8b5ba; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(231,162,60,.14), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(143,214,192,.11), transparent 65%), linear-gradient(180deg,#081520,#102c3e 55%,#081520); color:var(--text); font-family:"Proof Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(8,21,32,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Proof Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--teal); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff8e8; }
+  .lede { font-size:18px; color:#ecdfc9; margin:0 0 24px; }
+  .contact { border:1px solid rgba(231,162,60,.6); background:linear-gradient(135deg, rgba(231,162,60,.11), rgba(18,46,62,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Proof Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Proof Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff8e8; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#ecdfc9; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#ecdfc9; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f7ead5; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="Slipped Rows icon"><span>SLIPPED ROWS<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Rotate a row. Match the footer.</h1>
+  <p class="lede">Slipped Rows is a solo offline column-sum rotation puzzle. If a form looks stuck or a tap does not rotate the row you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the form number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I square a form?</h2>
+    <p>Each form is a grid of positive whole numbers with three to six rows and four to six columns. At the foot of the page, LIVE SUMS shows the current total of each column and PRINTED FOOTER shows the target total printed for that column. Tap a row to rotate its numbers one place to the left: the first number moves to the right end of the same row. The form is sealed as soon as every live column sum equals the printed footer exactly.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What does one tap actually change?</h2>
+    <p>Rotating a row leaves the row total unchanged, because nothing is added or removed. It only moves numbers from one column to the next. The first number wraps to the right edge, where it is printed in red ink for that rotation, and the row carries a small rotation tick on its left edge. The live sums update at once: a column that is under its printed target is printed in red and underlined, and so is a column that is over. The message line names the first mismatched column and by how much it is short or over.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>Can I rotate the same row more than once?</h2>
+    <p>Yes. In a C-column form, tapping a row C times brings it back to its starting arrangement, one full cycle. Every tap still counts as one turn on the form, so a full cycle that changes nothing is simply wasted budget. Rotating a row one, two, three or more places left is a normal way to test where a stubborn figure belongs.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are turns, par and the form budget?</h2>
+    <p>Every row tap is one turn. Par is the sum of the left rotations of the unique answer, so it is also the smallest possible number of left turns that squares the form. Every form gives eight spare turns beyond par, so the budget is par plus eight. The top-right of the paper shows TURN used out of the budget. UNDO lifts the most recent turn and lowers the count by one. RESTART returns every row to its opening rotation and resets the count to zero. If the count reaches the budget before the form is square, the form reads PRESS STOPPED; tap UNDO or RESTART. A turn that squares the form on the last available budget still seals it.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What is the difference between CLEAN, STEADY and LATE IMPRESSION?</h2>
+    <p>Sealing the form in exactly par turns earns CLEAN IMPRESSION. Sealing within four extra turns over par earns STEADY IMPRESSION. Sealing anywhere else inside the budget earns LATE IMPRESSION. You can replay any sealed form from its sealed view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT looks for the first row whose current rotation still differs from the unique answer. It draws an amber outline and a dot on that row and names it in the message line, together with the number of left turns that row still needs: for example ROW 3 NEEDS 1 MORE LEFT TURN. If every row already matches the answer, HINT says EVERY ROW ALREADY MATCHES THE ANSWER. HINT never moves a row, never changes the turn count and costs no turn.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many forms, chapters and Press Notes are there?</h2>
+    <p>There are 90 campaign forms across six chapters of fifteen: <b>The Proof Table</b> (3 x 4), <b>The Galley Rack</b> (4 x 4), <b>The Form Case</b> (4 x 5), <b>The Press Floor</b> (5 x 5), <b>The Night Edition</b> (5 x 6) and <b>The Final Imprint</b> (6 x 6). Press Notes are eight original essays from the composing room: <b>The Slip Line</b>, <b>The Footer Column</b>, <b>The Four Steps</b>, <b>The Invariant Row</b>, <b>The Second Witness</b>, <b>The Longer Form</b>, <b>The Night Edition</b> and <b>The Final Imprint</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Press Notes unlock?</h2>
+    <p>Sealing the first form of each chapter files six notes, at forms 1, 16, 31, 46, 61 and 76. Sealing form 75 files The Night Edition and sealing form 90 files The Final Imprint, so the full set of eight is reachable inside the campaign. A note card records the note number, title and essay. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Slip?</h2>
+    <p>One seeded form for each calendar date, the same for every player. All 366 dates of the leap-year cycle, including 29 February, each have their own grid, opening rotation and unique answer; the slips alternate between five-by-five and five-by-six forms. It uses the same rules as the campaign. Sealing it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real print shops or real documents?</h2>
+    <p>No. Every chapter, form, figure, note and rule in Slipped Rows is original puzzle fiction written for the game. The composing-room setting is a fictional backdrop. The forms are made-up arithmetic puzzles, not records of any real print shop, newspaper, publisher, company, person, event or document.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. Slipped Rows is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card explains the rule in one sentence and opens form 1 with one tap; in form 1 a single tap on ROW 3 rotates 45 to the back and seals the form at par, so the first puzzle move takes one tap. Every state is readable without colour alone: a wrapped figure is printed in red ink and paired with a rotation tick on the row, a mismatched live sum is red and underlined while a matching one is dark ink, and the message line names the column and the shortfall or overshoot in words. Controls are at least 44 logical pixels high, text meets contrast targets, sound is optional, and the layout reflows for standard and tall phones and for tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a form cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign form and every daily slip was generated with a stored rotation answer and is independently checked by exhaustive enumeration of every possible rotation vector; a form enters the game only when exactly one vector agrees with the printed footer. Before each build the rule engine is re-checked by 36,799 automated rule assertions, the interface passes 2,859 automated UI checks (including pairwise non-overlap and on-screen bounds for every button on every screen), and the full 90-form campaign is sealed end-to-end at par using real pointer taps in the automated UI test. If a form looks impossible, tap RESTART to return to the opening slip, then compare live sums with the printed footer column by column and use HINT to name the row that still needs turning. If it still fails, email the form number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Slipped Rows / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

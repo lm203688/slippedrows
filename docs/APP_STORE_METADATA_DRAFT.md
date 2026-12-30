@@ -5,7 +5,7 @@
 - Book 12 of Compile Errors: Volume II
 - App name (28 chars): Compile Errors: Slipped Rows
 - Subtitle: Column-Sum Rotation Puzzle
-- App Apple ID: not yet assigned
+- App Apple ID: 6854080825
 - Bundle ID: com.lixing.compileerrorsslippedrows
 - SKU: slippedrows-ios-001
 - Version: 1.0

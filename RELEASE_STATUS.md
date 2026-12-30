@@ -4,13 +4,14 @@
 
 - Book 12 of Compile Errors: Volume II
 - Version: 1.0
-- Bundle: com.lixing.compileerrorsslippedrows (planned; not yet registered in App Store Connect)
+- Bundle: com.lixing.compileerrorsslippedrows (registered in App Store Connect as resource GQ4V834KKT)
 - SKU: slippedrows-ios-001
-- App Apple ID: not assigned; App Store Connect App record not yet created
-- GitHub repo: planned https://github.com/lm203688/slippedrows (not yet pushed)
-- Pages: planned https://lm203688.github.io/slippedrows/ , /privacy.html and /support.html (static pages validated locally; not yet deployed)
-- CI: workflow `.github/workflows/ci.yml` written and locally mirrored; remote slippedrows-ci pending first push
-- Public App Store page (after release): pending
+- App Apple ID: not assigned; App Store Connect App record not yet created (web login required; API POST /v1/apps returns 403)
+- GitHub repo: https://github.com/lm203688/slippedrows (seed e6046bb72eb4c7936b371b7819930d3d76c317aa; main fc421800040aecd75cd1608894e0804471d5ef9b, 41 files)
+- Pages: https://lm203688.github.io/slippedrows/ , /privacy.html and /support.html all verified HTTP 200 after Pages build 52719451021 succeeded
+- CI: remote slippedrows-ci run 52719457484 completed success
+- iOS archive pipeline: lm203688/followdeck-ios workflow slippedrows-ios-archive.yml added at workflow commit a48f487e1bde265eaaa3d17a94d3c69408171880; Xcode 27 preflight run 52720292606 success with upload=false (Godot 4.8 export, signing profile, archive, Export IPA and Verify IPA all passed; upload step skipped by design)
+- App Store page after release: pending
 
 ## Completed locally
 
@@ -26,12 +27,10 @@
 
 ## Next gates
 
-1. Create the public GitHub repository lm203688/slippedrows, push main, enable GitHub Pages from the repository root, and wait for slippedrows-ci and Pages runs to succeed.
-2. Verify Pages URLs return HTTP 200: https://lm203688.github.io/slippedrows/ , /privacy.html and /support.html .
-3. Register bundle id com.lixing.compileerrorsslippedrows and create the App Store Connect App record: name Compile Errors: Slipped Rows, primary locale en-US, SKU slippedrows-ios-001, full access. Note: on 2026-12-30 the built-in browser ASC session was expired and API POST /v1/apps returned 403, so this step remains web-login gated; do not retry blindly without a fresh login.
-4. Fill ASC metadata, categories, age rating, review notes, 14 screenshots, USD 2.99, App Privacy (Data Not Collected) and Availability (all territories except China mainland) using the standard release skill and read back.
-5. Archive with Xcode 27 / iOS 27 SDK (Godot 4.8 export, build 1), upload, wait for build 1 VALID, bind build to version 1.0, and attach a COMPLETE review recording before submission.
-6. Submit version 1.0 for review, verify WAITING_FOR_REVIEW with submittedDate, then monitor read-only. On READY_FOR_SALE share https://apps.apple.com/app/id<assigned>, create the Windows local backup under the standard Desktop iOS game backup directory (SlippedRows subfolder; zip plus extracted project, excluding .git, .godot, build caches and all keys/tokens/credentials, updating the backup manifest and checksum JSON), and calibrate the postmortem with real ASC data only.
+1. Refresh App Store Connect web login in the user's browser, then create the App record: name Compile Errors: Slipped Rows, primary locale en-US, SKU slippedrows-ios-001, bundle com.lixing.compileerrorsslippedrows, full access. The built-in browser still lands on /login?authResult=FAILED and API POST /v1/apps is 403.
+2. Fill ASC metadata, categories, age rating, review notes, 14 screenshots, USD 2.99, App Privacy (Data Not Collected) and Availability (all territories except China mainland) using the standard release skill and read back.
+3. After the App record exists, dispatch slippedrows-ios-archive.yml in lm203688/followdeck-ios with upload=true and build=1; wait for build 1 VALID, bind build to version 1.0, and attach a COMPLETE review recording before submission.
+4. Submit version 1.0 for review, verify WAITING_FOR_REVIEW with submittedDate, then monitor read-only. On READY_FOR_SALE share https://apps.apple.com/app/id<assigned>, create the Windows local backup under the standard Desktop iOS game backup directory (SlippedRows subfolder; zip plus extracted project, excluding .git, .godot, build caches and all keys/tokens/credentials, updating the backup manifest and checksum JSON), and calibrate the postmortem with real ASC data only.
 
 ## Constraints
 
